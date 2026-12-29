@@ -28,7 +28,7 @@ const translations = {
     t1b_date: "Sept. 2020 – Août 2022 · NOCIBE SA (2 ans)",
     plant_metrics_title: "Chiffres clés de la centrale électrique",
     plant_metric_1: "Puissance installée",
-    plant_metric_2: "Puissance disponible en permanence (selon le périmètre indiqué)",
+    plant_metric_2: "Objectif de puissance en service (mars 2027)",
     plant_metric_3: "Heures de marche cumulées",
     nav_kpis: "Résultats",
     nav_projects: "Réalisations",
@@ -46,7 +46,7 @@ const translations = {
     kpi_1_val: "10+ ans",
     kpi_1_lbl: "Expérience continue chez NOCIBE SA",
     kpi_2_val: "-15 %",
-    kpi_2_lbl: "Réduction des arrêts non planifiés",
+    kpi_2_lbl: "Réduction des arrêts non planifiés entre 2025 et 2026",
     kpi_3_val: "1 – 1,5 Mrd FCFA",
     kpi_3_lbl: "Budget géré (80–90 % maîtrisé)",
     kpi_4_val: "12 – 20",
@@ -64,11 +64,11 @@ const translations = {
     p2_tag: "Énergie",
     p2_t: "Centrale Électrique (Hyundai & Mitsubishi)",
     p2_ctx: "Continuité énergétique d'un site industriel reposant sur des groupes diesel lourds.",
-    p2_res: "26 MW disponibles en permanence sur 30 MW installés sur l'année (hors incidents) · 86 051 heures de marche cumulées.",
+    p2_res: "Depuis 2024 : de 17,7 MW en service à un objectif de 28 MW en mars 2027 · 86 051 heures de marche cumulées.",
     p3_tag: "GMAO",
     p3_t: "Optimisation GMAO Coswin 8.0",
     p3_ctx: "Structuration des plans préventifs, ordres de travail et suivi des pièces critiques.",
-    p3_res: "100 % des plans préventifs structurés & -15 % d'arrêts non planifiés.",
+    p3_res: "100 % des plans préventifs structurés & -15 % d'arrêts non planifiés entre 2025 et 2026.",
     time_title: "Parcours & Certifications",
     t1_date: "Août 2022 – Aujourd'hui · NOCIBE SA (Massè-Bénin)",
     t1_title: "Chef service maintenance préventive usine & centrale électrique 30 MW (6000 V)",
@@ -85,8 +85,8 @@ const translations = {
     apps_title: "Digitalisation de la Maintenance & Outils Terrain",
     apps_sub: "Conception d'outils numériques sur mesure pour résoudre des problématiques concrètes de suivi et d'efficacité opérationnelle.",
     app_flagship: "Projet Phare · Digitalisation GMAO",
-    app1_d: "Application mobile conçue pour digitaliser le suivi des équipements, les demandes d'intervention et la traçabilité terrain en complément des systèmes GMAO classiques.",
-    btn_github: "Code / Démo GitHub ↗",
+    app1_d: "Application mobile conçue pour digitaliser le suivi des équipements, les demandes d'intervention et la traçabilité terrain en complément des systèmes GMAO classiques. Elle aide à assurer le suivi et la maîtrise de la maintenance.",
+    btn_github: "Mon profil GitHub ↗",
     app_screen_ph: "[À COMPLÉTER : Capture d'écran GMAO-2026-V2]",
     app2_d: "Résout le suivi des livraisons et la coordination logistique locale en temps réel.",
     app3_d: "Simplifie le suivi opérationnel et la remontée d'informations terrain.",
@@ -131,7 +131,7 @@ const translations = {
     t1b_date: "Sept. 2020 – Aug. 2022 · NOCIBE SA (2 years)",
     plant_metrics_title: "Power plant key figures",
     plant_metric_1: "Installed capacity",
-    plant_metric_2: "Continuously available capacity (as reported)",
+    plant_metric_2: "Target capacity in service (March 2027)",
     plant_metric_3: "Cumulative operating hours",
     nav_kpis: "Results",
     nav_projects: "Projects",
@@ -149,7 +149,7 @@ const translations = {
     kpi_1_val: "10+ yrs",
     kpi_1_lbl: "Continuous experience at NOCIBE SA",
     kpi_2_val: "-15%",
-    kpi_2_lbl: "Unplanned downtime reduction",
+    kpi_2_lbl: "Unplanned downtime reduction from 2025 to 2026",
     kpi_3_val: "1 – 1.5B FCFA",
     kpi_3_lbl: "Managed budget (80–90% execution)",
     kpi_4_val: "12 – 20",
@@ -167,11 +167,11 @@ const translations = {
     p2_tag: "Energy",
     p2_t: "Power Plant (Hyundai & Mitsubishi)",
     p2_ctx: "Continuous industrial power supply relying on heavy-duty diesel generators.",
-    p2_res: "26 MW continuously available out of 30 MW installed year-round (excluding incidents) · 86,051 cumulative running hours.",
+    p2_res: "Since 2024: from 17.7 MW in service to a target of 28 MW by March 2027 · 86,051 cumulative running hours.",
     p3_tag: "CMMS",
     p3_t: "Coswin 8.0 CMMS Optimization",
     p3_ctx: "Structuring preventive plans, work orders and critical spare parts tracking.",
-    p3_res: "100% of preventive plans structured & -15% unplanned downtime.",
+    p3_res: "100% of preventive plans structured & -15% unplanned downtime from 2025 to 2026.",
     time_title: "Background & Certifications",
     t1_date: "Aug 2022 – Present · NOCIBE SA (Massè-Benin)",
     t1_title: "Preventive Maintenance Manager — Plant & 30 MW Power Plant (6000 V)",
@@ -188,8 +188,8 @@ const translations = {
     apps_title: "Maintenance Digitalization & Field Tools",
     apps_sub: "Custom digital tools built to solve concrete field tracking and operational efficiency challenges.",
     app_flagship: "Flagship Project · CMMS Digitalization",
-    app1_d: "Mobile app designed to digitize equipment tracking, work requests and field traceability alongside traditional CMMS.",
-    btn_github: "Code / Demo GitHub ↗",
+    app1_d: "Mobile app designed to digitize equipment tracking, work requests and field traceability alongside traditional CMMS. It helps monitor and control maintenance work.",
+    btn_github: "My GitHub profile ↗",
     app_screen_ph: "[TO COMPLETE: GMAO-2026-V2 Screenshot]",
     app2_d: "Solves real-time local delivery tracking and logistics coordination.",
     app3_d: "Streamlines operational tracking and field reporting.",
@@ -234,12 +234,12 @@ const projectDetails = {
     body: {
       fr: `<p><strong>Contexte :</strong> Continuité énergétique de l'usine reposant sur une centrale thermique de 30 MW (6000 V) équipée de groupes diesel Hyundai HiMSEN H32/40V et Mitsubishi.</p>
            <p><strong>Mon rôle :</strong> Chef service maintenance préventive usine et centrale électrique 30 MW.</p>
-           <p><strong>Actions :</strong> Élaboration et mise en œuvre de la base de maintenance préventive, diagnostics moteurs lourds, gestion des pièces critiques et budget annuel.</p>
-           <p><strong>Résultat chiffré :</strong> 26 MW disponibles en permanence sur 30 MW installés sur l'année (hors incidents) · 86 051 heures de marche cumulées.</p>`,
+           <p><strong>Actions :</strong> Élaboration et mise en œuvre de la base de maintenance préventive, diagnostics moteurs lourds, gestion des pièces critiques et budget annuel. Achats de pièces optimisés, avec la fin du remplacement systématique pour plusieurs d'entre elles. Dépenses 2026 réduites de plus des deux tiers par rapport au rythme annuel de 2024–2025.</p>
+           <p><strong>Résultat chiffré :</strong> Depuis 2024 : de 17,7 MW en service à un objectif de 28 MW en mars 2027 · 86 051 heures de marche cumulées.</p>`,
       en: `<p><strong>Context:</strong> Continuous plant power supply relying on a 30 MW (6000 V) thermal power plant with Hyundai HiMSEN H32/40V and Mitsubishi diesel generators.</p>
            <p><strong>My role:</strong> Preventive Maintenance Manager — Plant & 30 MW Power Plant.</p>
-           <p><strong>Actions:</strong> Preventive maintenance program design and execution, heavy engine diagnostics, critical spare parts and annual budget management.</p>
-           <p><strong>Result:</strong> 26 MW continuously available out of 30 MW installed year-round (excluding incidents) · 86,051 cumulative running hours.</p>`
+           <p><strong>Actions:</strong> Preventive maintenance program design and execution, heavy engine diagnostics, critical spare parts and annual budget management. Optimised spare parts purchasing, ending routine replacement for several parts. 2026 spending cut by more than two thirds compared with the 2024–2025 annual level.</p>
+           <p><strong>Result:</strong> Since 2024: from 17.7 MW in service to a target of 28 MW by March 2027 · 86,051 cumulative running hours.</p>`
     }
   },
   p3: {
@@ -253,11 +253,11 @@ const projectDetails = {
       fr: `<p><strong>Contexte :</strong> Structuration des plans préventifs, ordres de travail et suivi des pièces critiques sous Coswin 8.0.</p>
            <p><strong>Mon rôle :</strong> Référent & Planificateur GMAO Coswin 8.0.</p>
            <p><strong>Actions :</strong> Création des gammes opératoires, ordonnancement des interventions, suivi des KPIs (MTBF, MTTR) et fiabilisation des historiques.</p>
-           <p><strong>Résultat chiffré :</strong> 100 % des plans préventifs structurés & -15 % d'arrêts non planifiés.</p>`,
+           <p><strong>Résultat chiffré :</strong> 100 % des plans préventifs structurés & -15 % d'arrêts non planifiés entre 2025 et 2026.</p>`,
       en: `<p><strong>Context:</strong> Structuring preventive plans, work orders and critical spare parts tracking in Coswin 8.0.</p>
            <p><strong>My role:</strong> Coswin 8.0 CMMS Lead & Planner.</p>
            <p><strong>Actions:</strong> Standard operating procedures, work order scheduling, KPI tracking (MTBF, MTTR) and maintenance history reliability.</p>
-           <p><strong>Result:</strong> 100% of preventive plans structured & -15% unplanned downtime.</p>`
+           <p><strong>Result:</strong> 100% of preventive plans structured & -15% unplanned downtime from 2025 to 2026.</p>`
     }
   }
 };
