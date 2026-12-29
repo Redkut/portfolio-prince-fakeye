@@ -19,3 +19,5 @@ jobs:
           python -m pip install --disable-pip-version-check html5validator
       - name: Validate HTML
         run: html5validator --root . --also-allow-xhtml
+
+# workflow refresh
