@@ -1,6 +1,8 @@
 const translations = {
   fr: {
     skip_link: "Aller au contenu principal",
+    theme_light: "☀️ Clair",
+    theme_dark: "🌙 Sombre",
     ref_3_role: "Chef de département mécanique",
     ref_2_role: "Responsable production",
     ref_1_role: "Responsable maintenance",
@@ -102,6 +104,8 @@ const translations = {
   },
   en: {
     skip_link: "Skip to main content",
+    theme_light: "☀️ Light",
+    theme_dark: "🌙 Dark",
     ref_3_role: "Head of Mechanical Department",
     ref_2_role: "Production Manager",
     ref_1_role: "Maintenance Manager",
@@ -205,6 +209,9 @@ const translations = {
 
 const projectDetails = {
   p1: {
+    photos: [
+      { src: "ball-mill.jpg", alt: { fr: "Broyeur à boulets horizontal Flender — remplacement des blindages", en: "Flender horizontal ball mill — liner replacement" } }
+    ],
     tag: { fr: "Projet Lourd", en: "Heavy Project" },
     title: { fr: "Changement des blindages — Broyeur à boulets", en: "Liner Replacement — Ball Mill" },
     body: {
@@ -219,6 +226,9 @@ const projectDetails = {
     }
   },
   p2: {
+    photos: [
+      { src: "power-plant.jpg", alt: { fr: "Groupes électrogènes diesel de la centrale électrique", en: "Diesel generator sets at the power plant" } }
+    ],
     tag: { fr: "Énergie", en: "Energy" },
     title: { fr: "Centrale Électrique (Hyundai & Mitsubishi)", en: "Power Plant (Hyundai & Mitsubishi)" },
     body: {
@@ -233,6 +243,10 @@ const projectDetails = {
     }
   },
   p3: {
+    photos: [
+      { src: "gmao-screen-1.jpg", alt: { fr: "GMAO-2026-V2 — tableau de bord Planificateur", en: "GMAO-2026-V2 — Planner dashboard" } },
+      { src: "gmao-screen-2.jpg", alt: { fr: "GMAO-2026-V2 — indicateurs KPI et audit", en: "GMAO-2026-V2 — KPIs and audit screen" } }
+    ],
     tag: { fr: "GMAO", en: "CMMS" },
     title: { fr: "Optimisation GMAO Coswin 8.0", en: "Coswin 8.0 CMMS Optimization" },
     body: {
@@ -263,6 +277,7 @@ function applyLanguage(lang) {
   localStorage.setItem('portfolio_lang', lang);
   document.documentElement.lang = lang;
   langBtn.textContent = lang === 'fr' ? 'EN' : 'FR';
+  themeBtn.textContent = currentTheme === 'dark' ? translations[lang].theme_light : translations[lang].theme_dark;
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -279,7 +294,7 @@ function applyTheme(theme) {
   currentTheme = theme;
   localStorage.setItem('portfolio_theme', theme);
   document.documentElement.setAttribute('data-theme', theme);
-  themeBtn.textContent = theme === 'dark' ? '☀️ Clair' : '🌙 Sombre';
+  themeBtn.textContent = theme === 'dark' ? translations[currentLang].theme_light : translations[currentLang].theme_dark;
 }
 
 let activeDialog = null;
@@ -301,6 +316,18 @@ function openProjectModal(id) {
   document.getElementById('modalTag').textContent = data.tag[currentLang];
   document.getElementById('modalTitle').textContent = data.title[currentLang];
   document.getElementById('modalBody').innerHTML = data.body[currentLang];
+  const photosContainer = document.getElementById('modalPhotos');
+  photosContainer.replaceChildren();
+  data.photos.forEach((photo) => {
+    const img = document.createElement('img');
+    img.src = photo.src;
+    img.alt = photo.alt[currentLang];
+    img.loading = 'lazy';
+    img.style.cssText = 'width:100%; border-radius:12px; border:1px solid var(--border); object-fit:cover; max-height:220px;';
+    img.classList.add('zoomable-img');
+    img.addEventListener('click', () => openLightbox(img.src, img.alt));
+    photosContainer.appendChild(img);
+  });
   showDialog(document.getElementById('projectModal'), document.getElementById('projectModalClose'));
 }
 
