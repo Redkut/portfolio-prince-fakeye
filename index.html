@@ -3,6 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://redkut.github.io/portfolio-prince-fakeye/" />
+  <link rel="preload" as="image" href="profile.jpg" fetchpriority="high" />
   <title>Prince Habib FAKEYE — Ingénieur / Responsable Maintenance Industrielle</title>
   <meta name="description" content="Portfolio de Prince Habib FAKEYE, Ingénieur / Responsable Maintenance Industrielle au Bénin. 10 ans chez NOCIBE SA, Expert GMAO Coswin 8.0, Certifié Uptime SDI. Disponible sous 1 mois." />
 
@@ -28,7 +30,14 @@
     "name": "Prince Habib FAKEYE",
     "jobTitle": "Ingénieur / Responsable Maintenance Industrielle",
     "url": "https://redkut.github.io/portfolio-prince-fakeye/",
+    "image": "https://redkut.github.io/portfolio-prince-fakeye/profile.jpg",
     "sameAs": ["https://www.linkedin.com/in/prince-fakeye-2a229911a"],
+    "worksFor": { "@type": "Organization", "name": "NOCIBE SA" },
+    "knowsAbout": ["Maintenance industrielle", "GMAO Coswin 8.0", "RAMS", "RCM", "Lean", "TPM", "Six Sigma", "Hydraulique industrielle", "Broyeurs à boulets", "Centrales électriques"],
+    "hasCredential": [
+      { "@type": "EducationalOccupationalCredential", "name": "Responsable Maintenance Préventive", "credentialCategory": "Certification professionnelle", "recognizedBy": { "@type": "Organization", "name": "Uptime SDI" }, "dateCreated": "2023" },
+      { "@type": "EducationalOccupationalCredential", "name": "Mastère Spécialisé en Ingénierie Mécanique", "credentialCategory": "Mastère spécialisé", "recognizedBy": { "@type": "Organization", "name": "TECH Global University" }, "dateCreated": "2025" }
+    ],
     "email": "fakhabib@live.fr",
     "telephone": "+2290166114464",
     "address": {
@@ -41,6 +50,8 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <a class="skip-link" href="#top" data-i18n="skip_link">Aller au contenu principal</a>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
   <header class="navbar">
     <div class="container nav-inner">
       <a href="#top" class="brand">PRINCE HABIB <span>FAKEYE</span></a>
@@ -55,12 +66,12 @@
       <div class="nav-controls">
         <button class="pill" id="langBtn" aria-label="Changer de langue">EN</button>
         <button class="pill" id="themeBtn" aria-label="Changer de thème">☀️ Clair</button>
-        <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu">☰</button>
+        <button class="burger" id="burgerBtn" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navLinks">☰</button>
       </div>
     </div>
   </header>
 
-  <main id="top">
+  <main id="top" tabindex="-1">
     <!-- HERO -->
     <section class="hero container reveal">
       <div class="hero-layout">
@@ -80,7 +91,7 @@
           </div>
         </div>
         <div class="hero-photo-wrap">
-          <img src="profile.jpg" alt="Portrait professionnel de Prince Habib FAKEYE, Ingénieur Maintenance Industrielle" class="hero-photo" />
+          <img src="profile.jpg" alt="Portrait professionnel de Prince Habib FAKEYE, Ingénieur Maintenance Industrielle" class="hero-photo" width="280" height="340" fetchpriority="high" decoding="async" />
         </div>
       </div>
     </section>
@@ -112,12 +123,21 @@
       </div>
     </section>
 
+    <section class="section container reveal" aria-labelledby="plant-metrics-title">
+      <h2 id="plant-metrics-title" data-i18n="plant_metrics_title">Chiffres clés de la centrale électrique</h2>
+      <div class="kpi-grid plant-metrics">
+        <div class="kpi-card"><div class="kpi-val">30 MW</div><div class="kpi-lbl" data-i18n="plant_metric_1">Puissance installée</div></div>
+        <div class="kpi-card"><div class="kpi-val">26 MW</div><div class="kpi-lbl" data-i18n="plant_metric_2">Puissance disponible en permanence (selon le périmètre indiqué)</div></div>
+        <div class="kpi-card"><div class="kpi-val">86 051 h</div><div class="kpi-lbl" data-i18n="plant_metric_3">Heures de marche cumulées</div></div>
+      </div>
+    </section>
+
     <!-- 2. RÉALISATIONS (Contexte / Rôle / Actions / Résultat + Modale) -->
     <section id="projects" class="section container reveal">
       <h2 data-i18n="proj_title">Réalisations Industrielles</h2>
       <div class="cards-grid">
         <article class="card project-card">
-          <img src="ball-mill.jpg" alt="Broyeur à boulets industriel" loading="lazy" style="width:100%; height:190px; object-fit:contain; background:var(--surface-2); border-radius:10px; margin-bottom:1rem; border:1px solid var(--border);" />
+          <img src="ball-mill.jpg" alt="Broyeur à boulets industriel" loading="lazy" decoding="async" width="800" height="500" style="width:100%; height:190px; object-fit:contain; background:var(--surface-2); border-radius:10px; margin-bottom:1rem; border:1px solid var(--border);" />
           <span class="tag" data-i18n="p1_tag">Projet Lourd</span>
           <h3 data-i18n="p1_t">Changement des blindages — Broyeur à boulets</h3>
           <p><strong data-i18n="lbl_context">Contexte :</strong> <span data-i18n="p1_ctx">Usure critique des blindages nécessitant un arrêt majeur planifié.</span></p>
@@ -151,7 +171,7 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-date" data-i18n="t1_date">Août 2022 – Aujourd'hui · NOCIBE SA (Massè-Bénin)</span>
+            <span class="timeline-date"><time datetime="2022-08" data-i18n="t1_date">Août 2022 – Aujourd'hui · NOCIBE SA (Massè-Bénin)</time></span>
             <h3 data-i18n="t1_title">Chef service maintenance préventive usine & centrale électrique 30 MW (6000 V)</h3>
             <p data-i18n="t1_desc">Direction de la maintenance préventive/curative (usine & moteurs Hyundai/Mitsubishi), fiabilité RAMS/RCM, Lean/TPM, GMAO Coswin 8.0 et pilotage budgétaire.</p>
           </div>
@@ -159,7 +179,7 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-date" data-i18n="t1b_date">Sept. 2020 – Août 2022 · NOCIBE SA (2 ans)</span>
+            <span class="timeline-date"><time datetime="2020-09/2022-08" data-i18n="t1b_date">Sept. 2020 – Août 2022 · NOCIBE SA (2 ans)</time></span>
             <h3 data-i18n="t1b_title">Planificateur de maintenance ligne four et charbon</h3>
             <p data-i18n="t1b_desc">Inspections techniques, ordonnancement sous Coswin 8.0, contrôle qualité des interventions et gestion du stock de pièces détachées.</p>
           </div>
@@ -167,7 +187,7 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-date" data-i18n="t1c_date">Mai 2019 – Sept. 2020 · NOCIBE SA</span>
+            <span class="timeline-date"><time datetime="2019-05/2020-09" data-i18n="t1c_date">Mai 2019 – Sept. 2020 · NOCIBE SA</time></span>
             <h3 data-i18n="t1c_title">Chef d'atelier de Précision mécanique</h3>
             <p data-i18n="t1c_desc">Management des équipes d'atelier, suivi qualité/délais, diagnostic, réparation et usinage de pièces mécaniques sur plans.</p>
           </div>
@@ -175,7 +195,7 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-date" data-i18n="t1d_date">Avril 2018 – Mai 2019 · NOCIBE SA</span>
+            <span class="timeline-date"><time datetime="2018-04/2019-05" data-i18n="t1d_date">Avril 2018 – Mai 2019 · NOCIBE SA</time></span>
             <h3 data-i18n="t1d_title">Planificateur de maintenance hydraulique et graissage</h3>
             <p data-i18n="t1d_desc">Plans de lubrification centralisée, maintenance des systèmes hydrauliques haute pression (pompes à pistons et engrenages).</p>
           </div>
@@ -183,7 +203,7 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-date" data-i18n="t1e_date">Avril 2016 – Avril 2018 · NOCIBE SA (2 ans)</span>
+            <span class="timeline-date"><time datetime="2016-04/2018-04" data-i18n="t1e_date">Avril 2016 – Avril 2018 · NOCIBE SA (2 ans)</time></span>
             <h3 data-i18n="t1e_title">Superviseur d'intervention mécanique</h3>
             <p data-i18n="t1e_desc">Appui au chef de service, encadrement des équipes terrain et application stricte des consignes HSE.</p>
           </div>
@@ -191,7 +211,7 @@
         <div class="timeline-item">
           <div class="timeline-dot"></div>
           <div class="timeline-content">
-            <span class="timeline-date" data-i18n="t2_date">Certification — 2023</span>
+            <span class="timeline-date"><time datetime="2023" data-i18n="t2_date">Certification — 2023</time></span>
             <h3 data-i18n="t2_title">Élaboration et mise en œuvre de maintenance préventive — UPTIME SDI</h3>
             <p data-i18n="t2_desc">Certification professionnelle en fiabilisation, planification et optimisation des coûts de maintenance.</p>
           </div>
@@ -284,7 +304,7 @@
           </div>
         </div>
         <div class="featured-app-media" style="display:flex; gap:0.75rem; justify-content:center;">
-          <img src="gmao-screen-1.jpg" alt="Capture d'écran GMAO-2026-V2 — Tableau de bord Planificateur" loading="lazy" style="width:48%; border-radius:12px; border:1px solid var(--border);" />
+          <img src="gmao-screen-1.jpg" alt="Capture d'écran GMAO-2026-V2 — Tableau de bord Planificateur" loading="lazy" decoding="async" width="800" height="500" style="width:48%; border-radius:12px; border:1px solid var(--border);" />
           <img src="gmao-screen-2.jpg" alt="Capture d'écran GMAO-2026-V2 — KPIs et Audit" loading="lazy" style="width:48%; border-radius:12px; border:1px solid var(--border);" />
         </div>
       </article>
@@ -368,7 +388,7 @@
   <div id="projectModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-backdrop" onclick="closeProjectModal()"></div>
     <div class="modal-dialog">
-      <button class="modal-close" onclick="closeProjectModal()" aria-label="Fermer">✕</button>
+      <button class="modal-close" id="projectModalClose" onclick="closeProjectModal()" aria-label="Fermer la fenêtre de réalisation">✕</button>
       <span id="modalTag" class="tag"></span>
       <h3 id="modalTitle"></h3>
       <div id="modalBody" class="modal-body"></div>
@@ -380,15 +400,16 @@
   </div>
 
   <!-- Lightbox Image Agrandie -->
-  <div id="imageLightbox" class="modal" role="dialog" aria-modal="true" hidden>
+  <div id="imageLightbox" class="modal" role="dialog" aria-modal="true" aria-label="Aperçu de l’image" hidden>
     <div class="modal-backdrop" onclick="closeLightbox()"></div>
     <div class="lightbox-dialog">
-      <button class="modal-close" onclick="closeLightbox()" aria-label="Fermer">✕</button>
+      <button class="modal-close" id="lightboxClose" onclick="closeLightbox()" aria-label="Fermer l’aperçu de l’image">✕</button>
       <img id="lightboxImg" src="" alt="" />
       <p id="lightboxCaption" class="lightbox-caption"></p>
     </div>
   </div>
 
+  <button type="button" class="back-to-top" id="backToTop" aria-label="Retour en haut de page" title="Retour en haut">↑</button>
   <script src="app.js"></script>
 </body>
 </html>
