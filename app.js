@@ -1,5 +1,10 @@
 const translations = {
   fr: {
+    skip_link: "Aller au contenu principal",
+    plant_metrics_title: "Chiffres clés de la centrale électrique",
+    plant_metric_1: "Puissance installée",
+    plant_metric_2: "Puissance disponible en permanence (selon le périmètre indiqué)",
+    plant_metric_3: "Heures de marche cumulées",
     nav_kpis: "Résultats",
     nav_projects: "Réalisations",
     nav_timeline: "Parcours",
@@ -73,6 +78,11 @@ const translations = {
     form_err: "Erreur lors de l'envoi. Veuillez réessayer ou utiliser WhatsApp / Email."
   },
   en: {
+    skip_link: "Skip to main content",
+    plant_metrics_title: "Power plant key figures",
+    plant_metric_1: "Installed capacity",
+    plant_metric_2: "Continuously available capacity (as reported)",
+    plant_metric_3: "Cumulative operating hours",
     nav_kpis: "Results",
     nav_projects: "Projects",
     nav_timeline: "Background",
@@ -226,17 +236,30 @@ function applyTheme(theme) {
   themeBtn.textContent = theme === 'dark' ? '☀️ Clair' : '🌙 Sombre';
 }
 
+let activeDialog = null;
+let lastDialogTrigger = null;
+function showDialog(dialog, closeButton) { lastDialogTrigger = document.activeElement; activeDialog = dialog; dialog.hidden = false; closeButton.focus(); }
+function hideDialog(dialog) { if (dialog.hidden) return; dialog.hidden = true; if (activeDialog === dialog) activeDialog = null; if (lastDialogTrigger && lastDialogTrigger.focus) lastDialogTrigger.focus(); }
+function trapDialogFocus(event) {
+  if (!activeDialog || event.key !== "Tab") return;
+  const items = [...activeDialog.querySelectorAll("a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex=\"-1\"])")].filter(el => el.offsetParent !== null);
+  if (!items.length) { event.preventDefault(); return; }
+  const first = items[0], last = items[items.length - 1];
+  if (event.shiftKey && (document.activeElement === first || !activeDialog.contains(document.activeElement))) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && (document.activeElement === last || !activeDialog.contains(document.activeElement))) { event.preventDefault(); first.focus(); }
+}
+
 function openProjectModal(id) {
   const data = projectDetails[id];
   if (!data) return;
   document.getElementById('modalTag').textContent = data.tag[currentLang];
   document.getElementById('modalTitle').textContent = data.title[currentLang];
   document.getElementById('modalBody').innerHTML = data.body[currentLang];
-  document.getElementById('projectModal').hidden = false;
+  showDialog(document.getElementById('projectModal'), document.getElementById('projectModalClose'));
 }
 
 function closeProjectModal() {
-  document.getElementById('projectModal').hidden = true;
+  hideDialog(document.getElementById('projectModal'));
 }
 
 window.openProjectModal = openProjectModal;
@@ -244,7 +267,11 @@ window.closeProjectModal = closeProjectModal;
 
 langBtn.addEventListener('click', () => applyLanguage(currentLang === 'fr' ? 'en' : 'fr'));
 themeBtn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'light' : 'dark'));
-burgerBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+burgerBtn.addEventListener('click', () => {
+  const isOpen = navLinks.classList.toggle('open');
+  burgerBtn.setAttribute('aria-expanded', String(isOpen));
+  burgerBtn.setAttribute('aria-label', isOpen ? (currentLang === 'fr' ? 'Fermer le menu' : 'Close menu') : (currentLang === 'fr' ? 'Ouvrir le menu' : 'Open menu'));
+});
 
 contactForm.addEventListener('submit', (e) => {
   e.preventDefault();
@@ -272,11 +299,11 @@ function openLightbox(src, alt) {
   document.getElementById('lightboxImg').src = src;
   document.getElementById('lightboxImg').alt = alt || '';
   document.getElementById('lightboxCaption').textContent = alt || '';
-  lb.hidden = false;
+  showDialog(lb, document.getElementById("lightboxClose"));
 }
 
 function closeLightbox() {
-  document.getElementById('imageLightbox').hidden = true;
+  hideDialog(document.getElementById('imageLightbox'));
 }
 
 window.openLightbox = openLightbox;
@@ -288,11 +315,21 @@ document.querySelectorAll('main img, .modal-photos img').forEach((img) => {
 });
 
 document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape') {
-    closeLightbox();
-    closeProjectModal();
-  }
+  if (e.key === 'Escape' && activeDialog) { e.preventDefault(); if (activeDialog.id === 'imageLightbox') closeLightbox(); else closeProjectModal(); }
+  trapDialogFocus(e);
 });
+
+const readingProgress = document.getElementById('readingProgress');
+const backToTop = document.getElementById('backToTop');
+function updateScrollUtilities() {
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  readingProgress.style.width = (maxScroll > 0 ? window.scrollY / maxScroll * 100 : 0) + '%';
+  backToTop.classList.toggle('visible', window.scrollY >= 600);
+}
+window.addEventListener('scroll', updateScrollUtilities, { passive: true });
+window.addEventListener('resize', updateScrollUtilities);
+backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+updateScrollUtilities();
 
 document.getElementById('year').textContent = new Date().getFullYear();
 applyLanguage(currentLang);

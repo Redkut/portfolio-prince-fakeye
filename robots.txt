@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://redkut.github.io/portfolio-prince-fakeye/sitemap.xml

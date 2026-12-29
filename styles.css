@@ -189,3 +189,9 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
   .burger { display: inline-block; }
   .form-row, .modal-photos { grid-template-columns: 1fr; }
 }
+
+.skip-link{position:fixed;z-index:1000;top:.75rem;left:.75rem;transform:translateY(-160%);background:var(--surface-2);color:var(--text);border:2px solid var(--accent);border-radius:8px;padding:.75rem 1rem}.skip-link:focus{transform:translateY(0)}
+:where(a,button,input,textarea,select,[tabindex]):focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.reading-progress{position:fixed;z-index:1001;top:0;left:0;width:0;height:3px;background:var(--accent);pointer-events:none}
+.back-to-top{position:fixed;z-index:150;right:1.25rem;bottom:1.25rem;width:48px;height:48px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:1.5rem;box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
