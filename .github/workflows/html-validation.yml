@@ -12,10 +12,10 @@ jobs:
   html-validation:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install HTML5 validator
+        run: |
+          python -m pip install --disable-pip-version-check html5validator
       - name: Validate HTML
-        uses: Cyb3r-Jak3/html5validator-action@v7
-        with:
-          root: ./
-          css: false
-          format: json
+        run: html5validator --root . --also-allow-xhtml
