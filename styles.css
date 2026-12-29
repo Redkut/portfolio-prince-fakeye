@@ -195,3 +195,19 @@ input:focus, textarea:focus { outline: none; border-color: var(--accent); }
 .reading-progress{position:fixed;z-index:1001;top:0;left:0;width:0;height:3px;background:var(--accent);pointer-events:none}
 .back-to-top{position:fixed;z-index:150;right:1.25rem;bottom:1.25rem;width:48px;height:48px;border:0;border-radius:50%;background:var(--accent);color:#fff;font-size:1.5rem;box-shadow:var(--shadow);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s ease,transform .2s ease,visibility .2s ease}.back-to-top.visible{opacity:1;visibility:visible;transform:translateY(0)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Portfolio UX refinements */
+.kpi-val { font-size: clamp(1.35rem, 2.4vw, 1.9rem); }
+.hero-plant-highlight { margin: 1rem 0 1.25rem; padding: 1rem 1.15rem; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--surface); color: var(--text); font-weight: 700; line-height: 1.5; }
+.result-list { margin: .75rem 0 0; padding-left: 1.25rem; color: var(--muted); }
+.result-list li { margin: .45rem 0; }
+.timeline-older { margin: 1.25rem 0 0 2.25rem; padding: 1rem 1.25rem; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.timeline-older summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.timeline-older-items { margin: 1rem 0 0 .25rem; }
+@media (max-width: 375px) {
+  .hero .cta-group .btn { width: 100%; justify-content: center; }
+  .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+  .kpi-card { padding: 1rem .55rem; }
+  .kpi-val { font-size: clamp(1.15rem, 5vw, 1.45rem); overflow-wrap: anywhere; }
+  .timeline-older { margin-left: .5rem; }
+}

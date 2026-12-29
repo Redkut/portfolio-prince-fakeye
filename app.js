@@ -47,7 +47,7 @@ const translations = {
     kpi_1_lbl: "Expérience continue chez NOCIBE SA",
     kpi_2_val: "-15 %",
     kpi_2_lbl: "Réduction des arrêts non planifiés entre 2025 et 2026",
-    kpi_3_val: "1 – 1,5 Mrd FCFA",
+    kpi_3_val: "Budget",
     kpi_3_lbl: "Budget géré (80–90 % maîtrisé)",
     kpi_4_val: "12 – 20",
     kpi_4_lbl: "Techniciens encadrés",
@@ -99,6 +99,34 @@ const translations = {
     ph_msg: "Votre message ou proposition...",
     btn_send: "Envoyer le message",
     footer_rights: "Tous droits réservés.",
+    nav_open: "Ouvrir le menu",
+    nav_close: "Fermer le menu",
+    hero_plant_highlight: "Centrale électrique : de 17,7 MW en service (2024) à un objectif de 28 MW en mars 2027",
+    cta_whatsapp: "WhatsApp ↗",
+    current_result_1: "Centrale électrique : objectif de 28 MW en mars 2027, contre 17,7 MW en service en 2024.",
+    current_result_2: "Arrêts non planifiés réduits de 15 % entre 2025 et 2026.",
+    current_result_3: "Dépenses 2026 réduites de plus des deux tiers par rapport au rythme annuel de 2024–2025.",
+    older_roles_summary: "Afficher les postes précédents (2016–2020)",
+    certs_title: "Certifications et formations",
+    cert_uptime: "UPTIME SDI",
+    cert_coswin: "Coswin 8.0 — NOCIBE",
+    cert_pumps: "Pompes hydrauliques — Lincoln",
+    cert_lube: "Lubrification et graissage — Oryx",
+    cert_industrial_lubes: "Lubrifiants industriels — Oryx",
+    cert_storage: "Stockage et manipulation des lubrifiants — Total",
+    p4_tag: "Atelier Concassage · 2023",
+    p4_t: "Remplacement de 82 tabliers d'un alimentateur à tablier métallique",
+    p4_res: "82 tabliers remplacés en 2023.",
+    languages_title: "Langues",
+    lang_fr: "Français",
+    lang_fr_level: "Soutenu",
+    lang_en: "Anglais",
+    lang_en_level: "Intermédiaire",
+    lang_fon: "Fon",
+    lang_fon_level: "Courant",
+    lang_yoruba: "Yoruba",
+    lang_yoruba_level: "Courant",
+    ref_contact: "Coordonnées sur demande",
     form_ok: "Votre messagerie doit s'ouvrir : appuyez sur Envoyer pour transmettre le message. Si rien ne s'ouvre, écrivez à fakhabib@live.fr.",
     form_err: "Erreur lors de l'envoi. Veuillez réessayer ou utiliser WhatsApp / Email."
   },
@@ -150,7 +178,7 @@ const translations = {
     kpi_1_lbl: "Continuous experience at NOCIBE SA",
     kpi_2_val: "-15%",
     kpi_2_lbl: "Unplanned downtime reduction from 2025 to 2026",
-    kpi_3_val: "1 – 1.5B FCFA",
+    kpi_3_val: "Budget",
     kpi_3_lbl: "Managed budget (80–90% execution)",
     kpi_4_val: "12 – 20",
     kpi_4_lbl: "Technicians supervised",
@@ -202,6 +230,34 @@ const translations = {
     ph_msg: "Your message or inquiry...",
     btn_send: "Send message",
     footer_rights: "All rights reserved.",
+    nav_open: "Open menu",
+    nav_close: "Close menu",
+    hero_plant_highlight: "Power plant: from 17.7 MW in service (2024) to a target of 28 MW in March 2027",
+    cta_whatsapp: "WhatsApp ↗",
+    current_result_1: "Power plant: target of 28 MW in March 2027, up from 17.7 MW in service in 2024.",
+    current_result_2: "Unplanned downtime reduced by 15% from 2025 to 2026.",
+    current_result_3: "2026 spending reduced by more than two thirds compared with the 2024–2025 annual level.",
+    older_roles_summary: "Show previous positions (2016–2020)",
+    certs_title: "Certifications and training",
+    cert_uptime: "UPTIME SDI",
+    cert_coswin: "Coswin 8.0 — NOCIBE",
+    cert_pumps: "Hydraulic pumps — Lincoln",
+    cert_lube: "Lubrication and greasing — Oryx",
+    cert_industrial_lubes: "Industrial lubricants — Oryx",
+    cert_storage: "Lubricant storage and handling — Total",
+    p4_tag: "Crushing Workshop · 2023",
+    p4_t: "Replacement of 82 apron plates on a steel apron feeder",
+    p4_res: "82 apron plates replaced in 2023.",
+    languages_title: "Languages",
+    lang_fr: "French",
+    lang_fr_level: "Advanced",
+    lang_en: "English",
+    lang_en_level: "Intermediate",
+    lang_fon: "Fon",
+    lang_fon_level: "Fluent",
+    lang_yoruba: "Yoruba",
+    lang_yoruba_level: "Fluent",
+    ref_contact: "Contact details available on request",
     form_ok: "Your email app should open: press Send there to deliver your message. If nothing opens, write to fakhabib@live.fr.",
     form_err: "Error sending message. Please try again or use WhatsApp / Email."
   }
@@ -259,6 +315,19 @@ const projectDetails = {
            <p><strong>Actions:</strong> Standard operating procedures, work order scheduling, KPI tracking (MTBF, MTTR) and maintenance history reliability.</p>
            <p><strong>Result:</strong> 100% of preventive plans structured & -15% unplanned downtime from 2025 to 2026.</p>`
     }
+  },
+  p4: {
+    photos: [],
+    tag: { fr: "Atelier Concassage · 2023", en: "Crushing Workshop · 2023" },
+    title: { fr: "Remplacement de 82 tabliers d'un alimentateur à tablier métallique", en: "Replacement of 82 apron plates on a steel apron feeder" },
+    body: {
+      fr: `<p><strong>Contexte :</strong> Atelier Concassage — 2023.</p>
+           <p><strong>Actions :</strong> Remplacement de 82 tabliers d'un alimentateur à tablier métallique.</p>
+           <p><strong>Résultat :</strong> 82 tabliers remplacés en 2023.</p>`,
+      en: `<p><strong>Context:</strong> Crushing Workshop — 2023.</p>
+           <p><strong>Actions:</strong> Replacement of 82 apron plates on a steel apron feeder.</p>
+           <p><strong>Result:</strong> 82 apron plates replaced in 2023.</p>`
+    }
   }
 };
 
@@ -278,6 +347,9 @@ function applyLanguage(lang) {
   document.documentElement.lang = lang;
   langBtn.textContent = lang === 'fr' ? 'EN' : 'FR';
   themeBtn.textContent = currentTheme === 'dark' ? translations[lang].theme_light : translations[lang].theme_dark;
+  const menuIsOpen = navLinks.classList.contains('open');
+  burgerBtn.setAttribute('aria-expanded', String(menuIsOpen));
+  burgerBtn.setAttribute('aria-label', translations[lang][menuIsOpen ? 'nav_close' : 'nav_open']);
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
@@ -318,7 +390,7 @@ function openProjectModal(id) {
   document.getElementById('modalBody').innerHTML = data.body[currentLang];
   const photosContainer = document.getElementById('modalPhotos');
   photosContainer.replaceChildren();
-  data.photos.forEach((photo) => {
+  (Array.isArray(data.photos) ? data.photos : []).forEach((photo) => {
     const img = document.createElement('img');
     img.src = photo.src;
     img.alt = photo.alt[currentLang];
@@ -343,7 +415,14 @@ themeBtn.addEventListener('click', () => applyTheme(currentTheme === 'dark' ? 'l
 burgerBtn.addEventListener('click', () => {
   const isOpen = navLinks.classList.toggle('open');
   burgerBtn.setAttribute('aria-expanded', String(isOpen));
-  burgerBtn.setAttribute('aria-label', isOpen ? (currentLang === 'fr' ? 'Fermer le menu' : 'Close menu') : (currentLang === 'fr' ? 'Ouvrir le menu' : 'Open menu'));
+  burgerBtn.setAttribute('aria-label', translations[currentLang][isOpen ? 'nav_close' : 'nav_open']);
+});
+navLinks.querySelectorAll('a').forEach((link) => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+    burgerBtn.setAttribute('aria-label', translations[currentLang].nav_open);
+  });
 });
 
 contactForm.addEventListener('submit', (e) => {
