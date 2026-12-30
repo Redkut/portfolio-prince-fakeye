@@ -127,8 +127,9 @@ const translations = {
     lang_yoruba: "Yoruba",
     lang_yoruba_level: "Courant",
     ref_contact: "Coordonnées sur demande",
-    form_ok: "Votre messagerie doit s'ouvrir : appuyez sur Envoyer pour transmettre le message. Si rien ne s'ouvre, écrivez à fakhabib@live.fr.",
-    form_err: "Erreur lors de l'envoi. Veuillez réessayer ou utiliser WhatsApp / Email."
+    form_sending: "Envoi en cours…",
+    form_ok: "Votre message a bien été envoyé. Merci pour votre prise de contact.",
+    form_err: "L’envoi a échoué. Veuillez réessayer ou me contacter par WhatsApp ou email."
   },
   en: {
     skip_link: "Skip to main content",
@@ -258,8 +259,9 @@ const translations = {
     lang_yoruba: "Yoruba",
     lang_yoruba_level: "Fluent",
     ref_contact: "Contact details available on request",
-    form_ok: "Your email app should open: press Send there to deliver your message. If nothing opens, write to fakhabib@live.fr.",
-    form_err: "Error sending message. Please try again or use WhatsApp / Email."
+    form_sending: "Sending…",
+    form_ok: "Your message has been sent successfully. Thank you for getting in touch.",
+    form_err: "Message could not be sent. Please try again or contact me via WhatsApp or email."
   }
 };
 
@@ -425,17 +427,30 @@ navLinks.querySelectorAll('a').forEach((link) => {
   });
 });
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const name = document.getElementById('nameInput').value.trim();
-  const email = document.getElementById('emailInput').value.trim();
-  const msg = document.getElementById('msgInput').value.trim();
-  const subject = encodeURIComponent(`Contact Portfolio — ${name}`);
-  const body = encodeURIComponent(`Nom / Entreprise : ${name}\nEmail : ${email}\n\n${msg}`);
-  window.location.href = `mailto:fakhabib@live.fr?subject=${subject}&body=${body}`;
-  formFeedback.textContent = translations[currentLang].form_ok;
-});
+  const submitButton = contactForm.querySelector('button[type="submit"]');
+  submitButton.disabled = true;
+  contactForm.setAttribute('aria-busy', 'true');
+  formFeedback.textContent = translations[currentLang].form_sending;
 
+  try {
+    const response = await fetch('https://formspree.io/f/mbgybrje', {
+      method: 'POST',
+      body: new FormData(contactForm),
+      headers: { Accept: 'application/json' }
+    });
+    const result = await response.json().catch(() => ({}));
+    if (!response.ok || result.ok === false) throw new Error('Formspree submission failed');
+    formFeedback.textContent = translations[currentLang].form_ok;
+    contactForm.reset();
+  } catch (error) {
+    formFeedback.textContent = translations[currentLang].form_err;
+  } finally {
+    submitButton.disabled = false;
+    contactForm.removeAttribute('aria-busy');
+  }
+});
 // Scroll reveal
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
